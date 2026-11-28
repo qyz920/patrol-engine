@@ -1,0 +1,23 @@
+<root main_tree_to_execute="PatrolLogic">
+    <BehaviorTree ID="PatrolLogic">
+        <Sequence name="PatrolSequence">
+            <!-- 1. 必须在某个巡逻时段内 -->
+            <IsInPatrolSlot name="CheckPatrolSlot"/>
+            <!-- 2. 关键节点必须在线 -->
+            <AllNodesAlive name="CheckSystems"/>
+            <!-- 3. 根据白天/黑夜选择路线 -->
+            <Fallback name="TimeBasedRoute">
+                <Sequence>
+                    <IsDaytime/>
+                    <ExecutePatrol route_id="day_route"/>
+                </Sequence>
+                <Sequence>
+                    <IsNighttime/>
+                    <ExecutePatrol route_id="night_route"/>
+                </Sequence>
+                <!-- 如果都不满足（异常时间），执行默认路线 -->
+                <ExecutePatrol route_id="safe_route"/>
+            </Fallback>
+        </Sequence>
+    </BehaviorTree>
+</root>

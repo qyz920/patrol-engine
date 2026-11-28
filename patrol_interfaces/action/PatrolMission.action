@@ -1,0 +1,11 @@
+# 目标：执行一次巡逻
+string route_id       # 白天/夜间路线标识
+int32 duration_max    # 最大允许时长 (秒)
+---
+# 反馈：当前进度
+string current_status # "moving", "inspecting", "returning"
+int32 remaining_time
+---
+# 结果
+bool completed
+string message

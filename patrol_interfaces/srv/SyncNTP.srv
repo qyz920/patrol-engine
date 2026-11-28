@@ -1,0 +1,4 @@
+string ntp_server   # 可选，如 "ntp.aliyun.com"
+---
+bool success
+TimeOfDay corrected_time

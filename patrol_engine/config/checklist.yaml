@@ -1,0 +1,27 @@
+# 巡检点清单
+checklist:
+  - id: "POINT_01"
+    name: "入口"
+    x: 0.0
+    y: 0.0
+    action_type: "inspect"
+  - id: "POINT_02"
+    name: "仓库A"
+    x: 5.0
+    y: 3.0
+    action_type: "take_photo"
+  - id: "POINT_03"
+    name: "走廊"
+    x: 10.0
+    y: 0.0
+    action_type: "inspect"
+  - id: "POINT_04"
+    name: "仓库B"
+    x: 15.0
+    y: 3.0
+    action_type: "take_photo"
+  - id: "POINT_05"
+    name: "出口"
+    x: 20.0
+    y: 0.0
+    action_type: "park"
